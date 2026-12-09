@@ -4,18 +4,21 @@
 #include <print>
 #include <array>
 #include <utility>
+#include <unordered_map>
 
 int main() {
-  std::ifstream file("day3.txt");
-  std::string row;
+  std::ifstream file("day6.txt");
+  std::string entry;
   std::vector<std::vector<int>> mat;
+  std::unordered_map<int,std::vector<int>> edges;
   int total = 0;
   int total2 = 0;
 
-// Construct matrix, converting from & and . to 0 and -1 vectors
-  while (std::getline(file, row)) {
-    std::vector<int> r{};
-      for (char c : row) {
+  while (std::getline(file, entry)) {
+    std::string key;
+      for (char c : entry) {
+        key+= c;
+
         if (c =='.') r.push_back(0);
         if (c =='#') r.push_back(1);
       }
